@@ -1,22 +1,22 @@
 {
- "built": "2026-12-28 15:53 UTC",
+ "built": "2026-12-28 16:03 UTC",
  "games": [
   {
    "slug": "k-random-defense",
    "ref": "main",
-   "commit": "fe8911ac8f",
+   "commit": "f7cb44a54a",
    "file": "games/random-defense/play.html"
   },
   {
    "slug": "planet-zoomies",
    "ref": "main",
-   "commit": "fe8911ac8f",
+   "commit": "f7cb44a54a",
    "file": "games/gravity-slingshot/play.html"
   },
   {
    "slug": "terraform",
    "ref": "main",
-   "commit": "fe8911ac8f",
+   "commit": "f7cb44a54a",
    "file": "games/terraform-red-planet/portal/web/terraform-red-planet-web-1.0.14.zip"
   },
   {
