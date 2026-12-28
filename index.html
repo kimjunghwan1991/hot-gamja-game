@@ -26,7 +26,9 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-botto
 .card:hover{transform:translateY(-2px);border-color:var(--tan)}
 .card:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
 .pic{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#3a2f28,#1b1613);overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic img,.pic video{width:100%;height:100%;object-fit:cover;display:block}
+.pic video{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.pic video.on{opacity:1}
 .badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
 .body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
 .body h2{margin:0;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
@@ -47,7 +49,7 @@ footer{margin-top:26px;color:var(--mute);font-size:13px;line-height:1.6}
 <footer id="foot"></footer>
 </div>
 <script>
-const GAMES=[{"slug": "k-random-defense", "name": {"ko": "K 랜덤 디펜스", "en": "K-Random Defense", "es": "K-Random Defense", "pt": "K-Random Defense"}, "desc": {"ko": "유닛을 뽑고 똑같은 둘을 합쳐 키워서, 판을 도는 도깨비를 막아요.", "en": "Draw units, merge matching pairs and stop the goblins circling the board.", "es": "Saca unidades, fusiona parejas iguales y detén a los duendes que rodean el tablero.", "pt": "Sorteie unidades, junte pares iguais e pare os goblins que rodeiam o tabuleiro."}, "beta": true, "img": "img/k-random-defense.webp?v=69862338"}, {"slug": "planet-zoomies", "name": {"ko": "우주 우다다!", "en": "Planet Zoomies!", "es": "Planet Zoomies!", "pt": "Planet Zoomies!"}, "desc": {"ko": "행성 중력으로 탐사선의 길을 휘게 해서 빛나는 고리에 닿는 우주 퍼즐. 40단계.", "en": "Bend your probe's path with planet gravity and reach the glowing ring. 40 levels.", "es": "Curva la ruta de tu sonda con la gravedad de los planetas y llega al anillo. 40 niveles.", "pt": "Curve a rota da sonda com a gravidade dos planetas e alcance o anel. 40 fases."}, "beta": false, "img": "img/planet-zoomies.webp?v=7f001148"}, {"slug": "terraform", "name": {"ko": "Terraform: Red Planet", "en": "Terraform: Red Planet", "es": "Terraform: Red Planet", "pt": "Terraform: Red Planet"}, "desc": {"ko": "화성을 사람이 살 수 있는 행성으로 바꿔 가는 방치형 게임.", "en": "An idle game about turning Mars into a planet people can live on.", "es": "Un juego idle para convertir Marte en un planeta habitable.", "pt": "Um jogo idle para transformar Marte num planeta habitável."}, "beta": false, "img": "img/terraform.webp?v=bf700546"}, {"slug": "dig-through-earth", "name": {"ko": "지구 뚫기!", "en": "Dig Through Earth!", "es": "Dig Through Earth!", "pt": "Dig Through Earth!"}, "desc": {"ko": "두더지가 서울에서 진짜 지구 속 층을 지나 반대편까지 파 내려가요.", "en": "A mole digs from Seoul through Earth's real layers to the other side.", "es": "Un topo cava desde Seúl por las capas reales de la Tierra hasta el otro lado.", "pt": "Uma toupeira cava de Seul pelas camadas reais da Terra até o outro lado."}, "beta": true, "img": "img/dig-through-earth.webp?v=16e474a1"}];
+const GAMES=[{"slug": "k-random-defense", "name": {"ko": "K 랜덤 디펜스", "en": "K-Random Defense", "es": "K-Random Defense", "pt": "K-Random Defense"}, "desc": {"ko": "유닛을 뽑고 똑같은 둘을 합쳐 키워서, 판을 도는 도깨비를 막아요.", "en": "Draw units, merge matching pairs and stop the goblins circling the board.", "es": "Saca unidades, fusiona parejas iguales y detén a los duendes que rodean el tablero.", "pt": "Sorteie unidades, junte pares iguais e pare os goblins que rodeiam o tabuleiro."}, "beta": true, "img": "img/k-random-defense.webp?v=69862338", "vid": "vid/k-random-defense.EXT?v=94f92eec"}, {"slug": "planet-zoomies", "name": {"ko": "우주 우다다!", "en": "Planet Zoomies!", "es": "Planet Zoomies!", "pt": "Planet Zoomies!"}, "desc": {"ko": "행성 중력으로 탐사선의 길을 휘게 해서 빛나는 고리에 닿는 우주 퍼즐. 40단계.", "en": "Bend your probe's path with planet gravity and reach the glowing ring. 40 levels.", "es": "Curva la ruta de tu sonda con la gravedad de los planetas y llega al anillo. 40 niveles.", "pt": "Curve a rota da sonda com a gravidade dos planetas e alcance o anel. 40 fases."}, "beta": false, "img": "img/planet-zoomies.webp?v=7f001148", "vid": "vid/planet-zoomies.EXT?v=03ff5eb2"}, {"slug": "terraform", "name": {"ko": "Terraform: Red Planet", "en": "Terraform: Red Planet", "es": "Terraform: Red Planet", "pt": "Terraform: Red Planet"}, "desc": {"ko": "화성을 사람이 살 수 있는 행성으로 바꿔 가는 방치형 게임.", "en": "An idle game about turning Mars into a planet people can live on.", "es": "Un juego idle para convertir Marte en un planeta habitable.", "pt": "Um jogo idle para transformar Marte num planeta habitável."}, "beta": false, "img": "img/terraform.webp?v=bf700546", "vid": "vid/terraform.EXT?v=4ae66752"}, {"slug": "dig-through-earth", "name": {"ko": "지구 뚫기!", "en": "Dig Through Earth!", "es": "Dig Through Earth!", "pt": "Dig Through Earth!"}, "desc": {"ko": "두더지가 서울에서 진짜 지구 속 층을 지나 반대편까지 파 내려가요.", "en": "A mole digs from Seoul through Earth's real layers to the other side.", "es": "Un topo cava desde Seúl por las capas reales de la Tierra hasta el otro lado.", "pt": "Uma toupeira cava de Seul pelas camadas reais da Terra até o outro lado."}, "beta": true, "img": "img/dig-through-earth.webp?v=16e474a1"}];
 const LANGS=[['ko','한국어'],['en','EN'],['es','ES'],['pt','PT']];
 const T={
  ko:{play:'하기',beta:'시험판',tag:'브라우저에서 바로 하는 작은 게임들이에요.',foot:'기록은 이 브라우저에 저장돼요. 게임 안에서 언어를 따로 바꿀 수 있어요.'},
@@ -56,6 +58,13 @@ const T={
  pt:{play:'Jogar',beta:'Beta',tag:'Joguinhos para jogar direto no navegador.',foot:'Seu progresso fica salvo neste navegador. Cada jogo tem sua própria configuração de idioma.'}};
 function pick(){let s=null;try{s=localStorage.getItem('hgg-lang');}catch(e){}
  if(T[s])return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return T[n]?n:'en';}
+// 움직이는 짤: 소리 없는 짧은 반복 영상. 데이터 절약·움직임 줄이기 설정이면 사진만 보인다
+const motion=!(navigator.connection&&navigator.connection.saveData)&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const vids=[];const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();}},{threshold:.2}):null;
+function addVid(pic,x){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='auto';
+ v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('aria-hidden','true');if(x.img)v.poster=x.img;
+ for(const[e,t]of[['webm','video/webm'],['mp4','video/mp4']]){const so=document.createElement('source');so.src=x.vid.replace('.EXT','.'+e);so.type=t;v.appendChild(so);}
+ v.addEventListener('playing',()=>v.classList.add('on'));pic.insertBefore(v,pic.querySelector('.badge'));if(io)io.observe(v);}
 function render(l){document.documentElement.lang=l;const t=T[l];
  document.getElementById('tag').textContent=t.tag;document.getElementById('foot').textContent=t.foot;
  const lg=document.querySelector('.langs');lg.innerHTML='';
@@ -64,6 +73,7 @@ function render(l){document.documentElement.lang=l;const t=T[l];
  const g=document.getElementById('grid');g.innerHTML='';
  for(const x of GAMES){const a=document.createElement('a');a.className='card';a.href=x.slug+'/';
   a.innerHTML='<div class="pic">'+(x.img?'<img loading="lazy" alt="" src="'+x.img+'">':'')+(x.beta?'<span class="badge"></span>':'')+'</div><div class="body"><h2></h2><p></p><span class="play"></span></div>';
+  if(x.vid&&motion)addVid(a.querySelector('.pic'),x);
   a.querySelector('h2').textContent=x.name[l];a.querySelector('p').textContent=x.desc[l];
   a.querySelector('.play').textContent='▶ '+t.play;if(x.beta)a.querySelector('.badge').textContent=t.beta;g.appendChild(a);}}
 render(pick());
