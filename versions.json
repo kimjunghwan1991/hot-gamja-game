@@ -1,0 +1,29 @@
+{
+ "built": "2026-12-28 14:53 UTC",
+ "games": [
+  {
+   "slug": "k-random-defense",
+   "ref": "main",
+   "commit": "6b315831ca",
+   "file": "games/random-defense/play.html"
+  },
+  {
+   "slug": "planet-zoomies",
+   "ref": "main",
+   "commit": "6b315831ca",
+   "file": "games/gravity-slingshot/play.html"
+  },
+  {
+   "slug": "terraform",
+   "ref": "main",
+   "commit": "6b315831ca",
+   "file": "games/terraform-red-planet/portal/web/terraform-red-planet-web-1.0.14.zip"
+  },
+  {
+   "slug": "dig-through-earth",
+   "ref": "game/dig-through-earth",
+   "commit": "e146312638",
+   "file": "games/dig-through-earth/play.html"
+  }
+ ]
+}

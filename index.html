@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>Hot Gamja Games</title>
+<meta name="description" content="Small browser games by Hot Gamja Games: K-Random Defense, Planet Zoomies!, Terraform: Red Planet and Dig Through Earth!">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#231d19">
+<link rel="icon" href="img/logo-192.png">
+<meta property="og:title" content="Hot Gamja Games">
+<meta property="og:image" content="img/logo-512.png">
+<style>
+:root{--ink:#231d19;--ink2:#2f2722;--paper:#f4ecdb;--tan:#e3b16a;--red:#d9472b;--mute:#b9ab95}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper);font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand img{width:44px;height:44px;border-radius:12px;flex:none}
+.brand b{font-size:22px;letter-spacing:.2px;white-space:nowrap}
+.langs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.langs button{font:inherit;font-size:13px;color:var(--mute);background:transparent;border:1px solid #4a3f37;border-radius:999px;padding:5px 10px;cursor:pointer;min-height:30px}
+.langs button[aria-pressed=true]{color:var(--ink);background:var(--tan);border-color:var(--tan);font-weight:700}
+.tag{color:var(--mute);margin:4px 0 18px;font-size:15px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--ink2);border:1px solid #3d332c;border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--tan)}
+.card:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.pic{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#3a2f28,#1b1613);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+.body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
+.body h2{margin:0;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.body p{margin:0;color:#d9cdb8;font-size:14.5px;line-height:1.5;flex:1;overflow-wrap:anywhere}
+.play{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--red);color:#fff;border-radius:12px;min-height:44px;font-weight:700;font-size:16px;padding:8px 12px;text-align:center}
+.card:hover .play{filter:brightness(1.08)}
+footer{margin-top:26px;color:var(--mute);font-size:13px;line-height:1.6}
+@media (max-width:360px){.brand b{font-size:19px}.brand img{width:38px;height:38px}}
+</style></head><body>
+<div class="wrap">
+<header>
+ <a class="brand" href="./"><img src="img/logo-192.png" alt=""><b>Hot Gamja Games</b></a>
+ <div class="langs" role="group" aria-label="Language"></div>
+</header>
+<p class="tag" id="tag"></p>
+<main class="grid" id="grid"></main>
+<footer id="foot"></footer>
+</div>
+<script>
+const GAMES=[{"slug": "k-random-defense", "name": {"ko": "K 랜덤 디펜스", "en": "K-Random Defense", "es": "K-Random Defense", "pt": "K-Random Defense"}, "desc": {"ko": "유닛을 뽑고 똑같은 둘을 합쳐 키워서, 판을 도는 도깨비를 막아요.", "en": "Draw units, merge matching pairs and stop the goblins circling the board.", "es": "Saca unidades, fusiona parejas iguales y detén a los duendes que rodean el tablero.", "pt": "Sorteie unidades, junte pares iguais e pare os goblins que rodeiam o tabuleiro."}, "beta": true}, {"slug": "planet-zoomies", "name": {"ko": "우주 우다다!", "en": "Planet Zoomies!", "es": "Planet Zoomies!", "pt": "Planet Zoomies!"}, "desc": {"ko": "행성 중력으로 탐사선의 길을 휘게 해서 빛나는 고리에 닿는 우주 퍼즐. 40단계.", "en": "Bend your probe's path with planet gravity and reach the glowing ring. 40 levels.", "es": "Curva la ruta de tu sonda con la gravedad de los planetas y llega al anillo. 40 niveles.", "pt": "Curve a rota da sonda com a gravidade dos planetas e alcance o anel. 40 fases."}, "beta": false}, {"slug": "terraform", "name": {"ko": "Terraform: Red Planet", "en": "Terraform: Red Planet", "es": "Terraform: Red Planet", "pt": "Terraform: Red Planet"}, "desc": {"ko": "화성을 사람이 살 수 있는 행성으로 바꿔 가는 방치형 게임.", "en": "An idle game about turning Mars into a planet people can live on.", "es": "Un juego idle para convertir Marte en un planeta habitable.", "pt": "Um jogo idle para transformar Marte num planeta habitável."}, "beta": false}, {"slug": "dig-through-earth", "name": {"ko": "지구 뚫기!", "en": "Dig Through Earth!", "es": "Dig Through Earth!", "pt": "Dig Through Earth!"}, "desc": {"ko": "두더지가 서울에서 진짜 지구 속 층을 지나 반대편까지 파 내려가요.", "en": "A mole digs from Seoul through Earth's real layers to the other side.", "es": "Un topo cava desde Seúl por las capas reales de la Tierra hasta el otro lado.", "pt": "Uma toupeira cava de Seul pelas camadas reais da Terra até o outro lado."}, "beta": true}];
+const LANGS=[['ko','한국어'],['en','EN'],['es','ES'],['pt','PT']];
+const T={
+ ko:{play:'하기',beta:'시험판',tag:'브라우저에서 바로 하는 작은 게임들이에요.',foot:'기록은 이 브라우저에 저장돼요. 게임 안에서 언어를 따로 바꿀 수 있어요.'},
+ en:{play:'Play',beta:'Beta',tag:'Small games you can play right in your browser.',foot:'Progress is saved in this browser. Each game has its own language setting.'},
+ es:{play:'Jugar',beta:'Beta',tag:'Juegos pequeños para jugar en tu navegador.',foot:'Tu progreso se guarda en este navegador. Cada juego tiene su propio ajuste de idioma.'},
+ pt:{play:'Jogar',beta:'Beta',tag:'Joguinhos para jogar direto no navegador.',foot:'Seu progresso fica salvo neste navegador. Cada jogo tem sua própria configuração de idioma.'}};
+function pick(){let s=null;try{s=localStorage.getItem('hgg-lang');}catch(e){}
+ if(T[s])return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return T[n]?n:'en';}
+function render(l){document.documentElement.lang=l;const t=T[l];
+ document.getElementById('tag').textContent=t.tag;document.getElementById('foot').textContent=t.foot;
+ const lg=document.querySelector('.langs');lg.innerHTML='';
+ for(const[k,n]of LANGS){const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',k===l);b.lang=k;
+  b.onclick=()=>{try{localStorage.setItem('hgg-lang',k);}catch(e){}render(k);};lg.appendChild(b);}
+ const g=document.getElementById('grid');g.innerHTML='';
+ for(const x of GAMES){const a=document.createElement('a');a.className='card';a.href=x.slug+'/';
+  a.innerHTML='<div class="pic">'+(x.img?'<img loading="lazy" alt="" src="'+x.img+'">':'')+(x.beta?'<span class="badge"></span>':'')+'</div><div class="body"><h2></h2><p></p><span class="play"></span></div>';
+  a.querySelector('h2').textContent=x.name[l];a.querySelector('p').textContent=x.desc[l];
+  a.querySelector('.play').textContent='▶ '+t.play;if(x.beta)a.querySelector('.badge').textContent=t.beta;g.appendChild(a);}}
+render(pick());
+</script>
+</body></html>
