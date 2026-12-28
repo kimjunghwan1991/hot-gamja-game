@@ -16,6 +16,7 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:s
 #ttl{flex:1;min-width:0;text-align:center;font-weight:700;white-space:nowrap;overflow:hidden;color:#e3b16a}
 #ttl.hide{visibility:hidden}
 #fs{width:34px;justify-content:center;padding:0}
+#fs[hidden]{display:none}
 #fs svg{width:18px;height:18px;fill:none;stroke:#f4ecdb;stroke-width:2}
 @media (max-height:480px){#bar{height:26px;font-size:13px}#bar a,#bar button{height:24px}#bar img{width:17px;height:17px}}
 #game{flex:1;min-height:0;width:100%;border:0;display:block;background:#000}
@@ -27,7 +28,7 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:s
 </div>
 <iframe id="game" src="game.html" allow="fullscreen; autoplay; gamepad" allowfullscreen title="Planet Zoomies!"></iframe>
 <script>
-const NAMES={"ko": "우주 우다다!", "en": "Planet Zoomies!", "es": "Planet Zoomies!", "pt": "Planet Zoomies!"}{};
+const NAMES={"ko": "우주 우다다!", "en": "Planet Zoomies!", "es": "Planet Zoomies!", "pt": "Planet Zoomies!"};
 const L={ko:['← 게임 목록','전체 화면'],en:['← All games','Full screen'],es:['← Todos los juegos','Pantalla completa'],pt:['← Todos os jogos','Tela cheia']};
 let l=null;try{l=localStorage.getItem('hgg-lang');}catch(e){}
 if(!L[l]){l=(navigator.language||'en').slice(0,2).toLowerCase();if(!L[l])l='en';}
