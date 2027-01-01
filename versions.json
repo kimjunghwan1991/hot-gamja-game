@@ -1,40 +1,40 @@
 {
- "built": "2026-12-28 16:19 UTC",
+ "built": "2027-01-01 11:55 UTC",
  "games": [
   {
    "slug": "k-random-defense",
    "ref": "main",
-   "commit": "f7cb44a54a",
+   "commit": "7b36bbd5a4",
    "file": "games/random-defense/play.html"
   },
   {
    "slug": "planet-zoomies",
    "ref": "main",
-   "commit": "f7cb44a54a",
+   "commit": "7b36bbd5a4",
    "file": "games/gravity-slingshot/play.html"
   },
   {
    "slug": "terraform",
    "ref": "main",
-   "commit": "f7cb44a54a",
+   "commit": "7b36bbd5a4",
    "file": "games/terraform-red-planet/portal/web/terraform-red-planet-web-1.0.14.zip"
   },
   {
    "slug": "dig-through-earth",
    "ref": "game/dig-through-earth",
-   "commit": "eaad38aa67",
+   "commit": "044964c468",
    "file": "games/dig-through-earth/play.html"
   },
   {
    "slug": "spot-diff",
    "ref": "main",
-   "commit": "4f3f16d2ed",
+   "commit": "7b36bbd5a4",
    "file": "games/spot-diff/index.html"
   },
   {
    "slug": "gempang",
    "ref": "main",
-   "commit": "4f3f16d2ed",
+   "commit": "7b36bbd5a4",
    "file": "games/gempang/index.html"
   }
  ]

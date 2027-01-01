@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Dig Through Earth! · Hot Gamja Games</title>
-<meta name="description" content="A mole digs from Seoul through Earth's real layers to the other side.">
+<title>Underworld Dig! · Hot Gamja Games</title>
+<meta name="description" content="An idle digging game: break through the gates of the underworld, all the way down to King Yeomra.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#231d19">
 <link rel="icon" href="../img/logo-192.png">
@@ -23,12 +23,12 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:s
 </style></head><body>
 <div id="bar">
  <a id="back" href="../"><img src="../img/logo-192.png" alt=""><span id="bk">← Games</span></a>
- <div id="ttl">Dig Through Earth!</div>
+ <div id="ttl">Underworld Dig!</div>
  <button id="fs" type="button" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
-<iframe id="game" src="game.html" allow="fullscreen; autoplay; gamepad" allowfullscreen title="Dig Through Earth!"></iframe>
+<iframe id="game" src="game.html" allow="fullscreen; autoplay; gamepad" allowfullscreen title="Underworld Dig!"></iframe>
 <script>
-const NAMES={"ko": "지구 뚫기!", "en": "Dig Through Earth!", "es": "Dig Through Earth!", "pt": "Dig Through Earth!"};
+const NAMES={"ko": "저승 뚫기!", "en": "Underworld Dig!", "es": "Underworld Dig!", "pt": "Underworld Dig!"};
 const L={ko:['← 게임 목록','전체 화면'],en:['← All games','Full screen'],es:['← Todos los juegos','Pantalla completa'],pt:['← Todos os jogos','Tela cheia']};
 let l=null;try{l=localStorage.getItem('hgg-lang');}catch(e){}
 if(!L[l]){l=(navigator.language||'en').slice(0,2).toLowerCase();if(!L[l])l='en';}
