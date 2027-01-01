@@ -24,6 +24,18 @@
    "ref": "game/dig-through-earth",
    "commit": "eaad38aa67",
    "file": "games/dig-through-earth/play.html"
+  },
+  {
+   "slug": "spot-diff",
+   "ref": "main",
+   "commit": "4f3f16d2ed",
+   "file": "games/spot-diff/index.html"
+  },
+  {
+   "slug": "gempang",
+   "ref": "main",
+   "commit": "4f3f16d2ed",
+   "file": "games/gempang/index.html"
   }
  ]
 }

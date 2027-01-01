@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gempang (젬팡) · Hot Gamja Games</title>
+<meta name="description" content="A block puzzle: place gem blocks to fill and clear rows and columns.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#231d19">
+<link rel="icon" href="../img/logo-192.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,sans-serif}
+#bar{flex:none;height:32px;display:flex;align-items:center;gap:8px;padding:0 6px;background:#231d19;color:#f4ecdb;font-size:14px;line-height:1;user-select:none;-webkit-user-select:none}
+#bar a,#bar button{color:#f4ecdb;text-decoration:none;background:transparent;border:0;font:inherit;height:28px;padding:0 8px;border-radius:8px;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;flex:none}
+#bar a:hover,#bar button:hover{background:#3a2f28}
+#bar img{width:20px;height:20px;border-radius:5px}
+#ttl{flex:1;min-width:0;text-align:center;font-weight:700;white-space:nowrap;overflow:hidden;color:#e3b16a}
+#ttl.hide{visibility:hidden}
+#fs{width:34px;justify-content:center;padding:0}
+#fs[hidden]{display:none}
+#fs svg{width:18px;height:18px;fill:none;stroke:#f4ecdb;stroke-width:2}
+@media (max-height:480px){#bar{height:26px;font-size:13px}#bar a,#bar button{height:24px}#bar img{width:17px;height:17px}}
+#game{flex:1;min-height:0;width:100%;border:0;display:block;background:#000}
+</style></head><body>
+<div id="bar">
+ <a id="back" href="../"><img src="../img/logo-192.png" alt=""><span id="bk">← Games</span></a>
+ <div id="ttl">Gempang (젬팡)</div>
+ <button id="fs" type="button" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<iframe id="game" src="game.html" allow="fullscreen; autoplay; gamepad" allowfullscreen title="Gempang (젬팡)"></iframe>
+<script>
+const NAMES={"ko": "젬팡", "en": "Gempang (젬팡)", "es": "Gempang (젬팡)", "pt": "Gempang (젬팡)"};
+const L={ko:['← 게임 목록','전체 화면'],en:['← All games','Full screen'],es:['← Todos los juegos','Pantalla completa'],pt:['← Todos os jogos','Tela cheia']};
+let l=null;try{l=localStorage.getItem('hgg-lang');}catch(e){}
+if(!L[l]){l=(navigator.language||'en').slice(0,2).toLowerCase();if(!L[l])l='en';}
+document.documentElement.lang=l;
+const ttl=document.getElementById('ttl'),fs=document.getElementById('fs'),fr=document.getElementById('game');
+document.getElementById('bk').textContent=L[l][0];fs.title=fs.ariaLabel=L[l][1];
+if(NAMES[l]){ttl.textContent=NAMES[l];document.title=NAMES[l]+' · Hot Gamja Games';}
+// 제목이 다 안 들어가면 잘린 채로 두지 않고 숨긴다
+function fit(){ttl.classList.remove('hide');if(ttl.scrollWidth>ttl.clientWidth+1)ttl.classList.add('hide');}
+addEventListener('resize',fit);fit();
+// 전체 화면은 되는 브라우저에서만 보인다(아이폰 사파리는 안 됨)
+const de=document.documentElement;
+if(document.fullscreenEnabled||document.webkitFullscreenEnabled){fs.hidden=false;
+ fs.onclick=()=>{const on=document.fullscreenElement||document.webkitFullscreenElement;
+  if(on){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+  else{(fr.requestFullscreen||fr.webkitRequestFullscreen).call(fr);}fr.focus();};}
+// 키보드 조작이 바로 게임으로 가게
+fr.addEventListener('load',()=>{try{fr.contentWindow.focus();}catch(e){fr.focus();}});
+</script>
+</body></html>
