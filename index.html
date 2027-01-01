@@ -36,6 +36,19 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-botto
 .play{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--red);color:#fff;border-radius:12px;min-height:44px;font-weight:700;font-size:16px;padding:8px 12px;text-align:center}
 .card:hover .play{filter:brightness(1.08)}
 :lang(ko) .body h2,:lang(ko) .body p,:lang(ko) .tag,:lang(ko) footer{word-break:keep-all}
+/* 검색: 게임 이름(4개 언어)과 한글 초성으로 바로 걸러진다 */
+.search{position:relative;max-width:440px;margin:0 0 18px}
+.search input{width:100%;font:inherit;font-size:16px;color:var(--paper);background:var(--ink2);border:1px solid #4a3f37;border-radius:12px;min-height:46px;padding:10px 44px 10px 42px;outline:none;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:#8f8372}
+.search input:focus{border-color:var(--tan);box-shadow:0 0 0 3px rgba(227,177,106,.25)}
+.search input::-webkit-search-cancel-button{display:none}
+.search svg{position:absolute;left:13px;top:50%;width:19px;height:19px;margin-top:-9.5px;color:var(--mute);pointer-events:none}
+.search button{position:absolute;right:4px;top:50%;margin-top:-19px;width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
+.search button:hover{color:var(--paper)}
+.search button[hidden]{display:none}
+.card[hidden]{display:none}
+.empty{color:var(--mute);font-size:15px;margin:8px 0 0}
+.empty[hidden]{display:none}
 footer{margin-top:26px;color:var(--mute);font-size:13px;line-height:1.6}
 @media (max-width:360px){.brand b{font-size:19px}.brand img{width:38px;height:38px}}
 </style></head><body>
@@ -45,17 +58,19 @@ footer{margin-top:26px;color:var(--mute);font-size:13px;line-height:1.6}
  <div class="langs" role="group" aria-label="Language"></div>
 </header>
 <p class="tag" id="tag"></p>
+<div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="qx" type="button" hidden>×</button></div>
 <main class="grid" id="grid"></main>
+<p class="empty" id="empty" hidden></p>
 <footer id="foot"></footer>
 </div>
 <script>
 const GAMES=[{"slug": "k-random-defense", "name": {"ko": "K 랜덤 디펜스", "en": "K-Random Defense", "es": "K-Random Defense", "pt": "K-Random Defense"}, "desc": {"ko": "유닛을 뽑고 똑같은 둘을 합쳐 키워서, 판을 도는 도깨비를 막아요.", "en": "Draw units, merge matching pairs and stop the goblins circling the board.", "es": "Saca unidades, fusiona parejas iguales y detén a los duendes que rodean el tablero.", "pt": "Sorteie unidades, junte pares iguais e pare os goblins que rodeiam o tabuleiro."}, "beta": true, "img": "img/k-random-defense.webp?v=69862338", "vid": {"ko": "vid/k-random-defense.ko.EXT?v=a20bd42a", "en": "vid/k-random-defense.en.EXT?v=778744b6", "es": "vid/k-random-defense.es.EXT?v=93720a85", "pt": "vid/k-random-defense.pt.EXT?v=f77fd93d"}}, {"slug": "planet-zoomies", "name": {"ko": "우주 우다다!", "en": "Planet Zoomies!", "es": "Planet Zoomies!", "pt": "Planet Zoomies!"}, "desc": {"ko": "행성 중력으로 탐사선의 길을 휘게 해서 빛나는 고리에 닿는 우주 퍼즐. 40단계.", "en": "Bend your probe's path with planet gravity and reach the glowing ring. 40 levels.", "es": "Curva la ruta de tu sonda con la gravedad de los planetas y llega al anillo. 40 niveles.", "pt": "Curve a rota da sonda com a gravidade dos planetas e alcance o anel. 40 fases."}, "beta": false, "img": "img/planet-zoomies.webp?v=7f001148", "vid": {"ko": "vid/planet-zoomies.ko.EXT?v=c812b3fb", "en": "vid/planet-zoomies.en.EXT?v=1e7e574c", "es": "vid/planet-zoomies.es.EXT?v=5d2d0c4d", "pt": "vid/planet-zoomies.pt.EXT?v=ca69c195"}}, {"slug": "terraform", "name": {"ko": "Terraform: Red Planet", "en": "Terraform: Red Planet", "es": "Terraform: Red Planet", "pt": "Terraform: Red Planet"}, "desc": {"ko": "화성을 사람이 살 수 있는 행성으로 바꿔 가는 방치형 게임.", "en": "An idle game about turning Mars into a planet people can live on.", "es": "Un juego idle para convertir Marte en un planeta habitable.", "pt": "Um jogo idle para transformar Marte num planeta habitável."}, "beta": false, "img": "img/terraform.webp?v=bf700546", "vid": {"ko": "vid/terraform.ko.EXT?v=c6fce136", "en": "vid/terraform.en.EXT?v=dcc9d773", "es": "vid/terraform.es.EXT?v=512e7551", "pt": "vid/terraform.pt.EXT?v=a96a2d1b"}}, {"slug": "dig-through-earth", "name": {"ko": "지구 뚫기!", "en": "Dig Through Earth!", "es": "Dig Through Earth!", "pt": "Dig Through Earth!"}, "desc": {"ko": "두더지가 서울에서 진짜 지구 속 층을 지나 반대편까지 파 내려가요.", "en": "A mole digs from Seoul through Earth's real layers to the other side.", "es": "Un topo cava desde Seúl por las capas reales de la Tierra hasta el otro lado.", "pt": "Uma toupeira cava de Seul pelas camadas reais da Terra até o outro lado."}, "beta": true, "img": "img/dig-through-earth.webp?v=16e474a1"}];
 const LANGS=[['ko','한국어'],['en','EN'],['es','ES'],['pt','PT']];
 const T={
- ko:{play:'하기',beta:'시험판',tag:'브라우저에서 바로 하는 작은 게임들이에요.',foot:'기록은 이 브라우저에 저장돼요. 게임 안에서 언어를 따로 바꿀 수 있어요.'},
- en:{play:'Play',beta:'Beta',tag:'Small games you can play right in your browser.',foot:'Progress is saved in this browser. Each game has its own language setting.'},
- es:{play:'Jugar',beta:'Beta',tag:'Juegos pequeños para jugar en tu navegador.',foot:'Tu progreso se guarda en este navegador. Cada juego tiene su propio ajuste de idioma.'},
- pt:{play:'Jogar',beta:'Beta',tag:'Joguinhos para jogar direto no navegador.',foot:'Seu progresso fica salvo neste navegador. Cada jogo tem sua própria configuração de idioma.'}};
+ ko:{find:'게임 이름 검색',clear:'지우기',none:'찾는 게임이 없어요.',play:'하기',beta:'시험판',tag:'브라우저에서 바로 하는 작은 게임들이에요.',foot:'기록은 이 브라우저에 저장돼요. 게임 안에서 언어를 따로 바꿀 수 있어요.'},
+ en:{find:'Search games',clear:'Clear',none:'No games match that search.',play:'Play',beta:'Beta',tag:'Small games you can play right in your browser.',foot:'Progress is saved in this browser. Each game has its own language setting.'},
+ es:{find:'Buscar juegos',clear:'Borrar',none:'No hay juegos con ese nombre.',play:'Jugar',beta:'Beta',tag:'Juegos pequeños para jugar en tu navegador.',foot:'Tu progreso se guarda en este navegador. Cada juego tiene su propio ajuste de idioma.'},
+ pt:{find:'Buscar jogos',clear:'Limpar',none:'Nenhum jogo com esse nome.',play:'Jogar',beta:'Beta',tag:'Joguinhos para jogar direto no navegador.',foot:'Seu progresso fica salvo neste navegador. Cada jogo tem sua própria configuração de idioma.'}};
 function pick(){let s=null;try{s=localStorage.getItem('hgg-lang');}catch(e){}
  if(T[s])return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return T[n]?n:'en';}
 // 움직이는 짤: 소리 없는 짧은 반복 영상. 목록 언어에 맞는 영상(없으면 영어). 데이터 절약·움직임 줄이기 설정이면 사진만 보인다
@@ -76,6 +91,20 @@ function render(l){document.documentElement.lang=l;const t=T[l];
   if(x.vid&&motion){const sv=x.vid[l]||x.vid.en;if(sv)addVid(a.querySelector('.pic'),x,sv);}
   a.querySelector('h2').textContent=x.name[l];a.querySelector('p').textContent=x.desc[l];
   a.querySelector('.play').textContent='▶ '+t.play;if(x.beta)a.querySelector('.badge').textContent=t.beta;g.appendChild(a);}}
+// 검색: 띄어쓰기·기호·대소문자·악센트를 무시하고, 4개 언어 이름 어디에 들어 있어도 찾는다. 한글 초성(ㄹㄷㄷㅍㅅ)도 된다
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3]/g,'');
+const cho=s=>[...s].map(c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c;}).join('');
+const HAY=GAMES.map(x=>{const n=Object.values(x.name||{}).map(norm);return{all:n.join('|')+'|'+norm(x.slug),cho:n.map(cho).join('|')};});
+const qi=document.getElementById('q'),qx=document.getElementById('qx');
+function filt(){const q=norm(qi.value),onlyCho=q&&/^[\u3131-\u314e]+$/.test(q);let n=0;
+ document.querySelectorAll('#grid .card').forEach((c,i)=>{const h=HAY[i],ok=!q||h.all.includes(q)||(onlyCho&&h.cho.includes(q));c.hidden=!ok;if(ok)n++;});
+ document.getElementById('empty').hidden=n>0;qx.hidden=!qi.value;}
+qi.addEventListener('input',filt);
+qi.addEventListener('keydown',e=>{if(e.key==='Escape'&&qi.value){qi.value='';filt();}else if(e.key==='Enter'){const c=document.querySelector('#grid .card:not([hidden])');if(c&&document.querySelectorAll('#grid .card:not([hidden])').length===1)c.click();}});
+qx.addEventListener('click',()=>{qi.value='';filt();qi.focus();});
+function texts(l){const t=T[l];qi.placeholder=t.find;qi.setAttribute('aria-label',t.find);qx.setAttribute('aria-label',t.clear);document.getElementById('empty').textContent=t.none;}
+const render0=render;render=l=>{render0(l);texts(l);filt();};
 render(pick());
 </script>
 </body></html>
